@@ -5,11 +5,15 @@
 
 version: 2
 updates:
-  # Maintain dependencies for npm
+  # Maintain dependencies for Go modules
   - package-ecosystem: "gomod"
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      # One PR for all minor/patch updates; major bumps stay separate
+      go-minor-patch:
+        update-types: ["minor", "patch"]
     allow:
       # Allow both direct and indirect updates for all packages
       - dependency-type: "all"
